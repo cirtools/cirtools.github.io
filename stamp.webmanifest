@@ -1,0 +1,35 @@
+{
+ "id": "./stamp.html",
+ "name": "工具",
+ "short_name": "工具",
+ "scope": "./",
+ "display": "browser",
+ "background_color": "#F7F6F4",
+ "theme_color": "#F7F6F4",
+ "icons": [
+  {
+   "src": "stamp-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "stamp-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "stamp-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "stamp-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

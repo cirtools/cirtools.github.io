@@ -1,0 +1,35 @@
+{
+ "id": "./expo.html",
+ "name": "工具",
+ "short_name": "工具",
+ "scope": "./",
+ "display": "browser",
+ "background_color": "#F7F6F4",
+ "theme_color": "#F7F6F4",
+ "icons": [
+  {
+   "src": "expo-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "expo-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "expo-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "expo-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

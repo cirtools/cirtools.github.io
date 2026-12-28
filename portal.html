@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>閱覽科工具</title>
+<meta name="apple-mobile-web-app-title" content="閱覽科工具">
+<link rel="apple-touch-icon" sizes="180x180" href="portal-180.png"><link rel="icon" type="image/png" sizes="192x192" href="portal-192.png"><link rel="manifest" href="portal.webmanifest">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:#F7F6F4;color:#33302D;font:17px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:460px;margin:auto;padding:44px 22px 60px}
+.top{text-align:center}.top img{width:104px;height:104px;border-radius:24px}
+h1{font-size:26px;margin:14px 0 24px}
+h2{font-size:18px;margin:0 0 6px}section{background:#FEFDFB;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+ol{margin:0;padding-left:1.4em}li{margin:4px 0}b{font-weight:600}
+a.go[hidden]{display:none}a.go{display:block;text-align:center;background:#465B70;color:#fff;text-decoration:none;border-radius:14px;padding:13px;margin-top:22px}
+p{color:#6B6661;font-size:15px;margin:14px 4px 0}
+</style><style>a.back{color:#465B70;text-decoration:none;font-size:16px}.top{margin-top:8px}[hidden]{display:none!important}</style>
+<script src="list.js"></script></head><body><main>
+<a class="back" id="back" href="./">‹ 選其他工具</a>
+<div class="top"><img src="portal-180.png" alt=""><h1>閱覽科工具</h1></div>
+<div id="how" hidden>
+<section id="ios"><h2>iPhone、iPad（用 Safari 開）</h2><ol><li>按「分享」。</li><li>選「加入主畫面」。</li><li>按「加入」。</li></ol></section>
+<section id="android"><h2>Android（用 Chrome 開）</h2><ol><li>按右上角「⋮」。</li><li>選「加到主畫面」。</li><li>按「新增」。</li></ol></section>
+<section id="pc"><h2>電腦</h2><ol><li>用 Chrome 或 Edge 開這一頁。</li><li>把網址列左邊的圖示拖到桌面或書籤列。</li></ol></section>
+<p>加好後點圖示，就會直接進到工具。如果是在 LINE 裡打開這頁，請先改用 Safari 或 Chrome 開。</p>
+<a class="go" id="go" href="#" rel="noreferrer">直接打開工具</a></div>
+<p id="no" hidden>這個連結不完整，請用管理員給你的連結開啟。</p>
+</main><script>
+var opened=/[?&]open\b/.test(location.search);
+if(opened)document.body.hidden=true;
+openList().then(function(l){var t=l&&l.filter(function(x){return x[0]==='portal'})[0];
+ if(!t){document.body.hidden=false;document.getElementById('no').hidden=false;document.getElementById('back').hidden=true;return}
+ var u='https://script.google.com/macros/s/'+t[2]+'/exec';
+ if(opened)return location.replace(u);
+ history.replaceState(null,'',location.pathname+'?open'+location.hash); // 加到桌面的網址帶 open，之後點圖示直接進工具
+ var a=navigator.userAgent,k=/android/i.test(a)?'android':/iphone|ipad|ipod/i.test(a)||(/mac/i.test(a)&&navigator.maxTouchPoints>1)?'ios':'pc';
+ ['ios','android','pc'].forEach(function(x){document.getElementById(x).hidden=x!==k});
+ document.getElementById('back').href='./'+location.hash;document.getElementById('go').href=u;document.getElementById('how').hidden=false});
+</script></body></html>
