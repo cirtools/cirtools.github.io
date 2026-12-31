@@ -9,5 +9,5 @@ if(!l)return null;var api=l.filter(function(x){return x[0]==='_api'})[0];l=l.fil
 var n='live.'+m[1].slice(0,6),old='';try{old=localStorage.getItem(n)||''}catch(e){}
 if(again)fetch('https://script.google.com/macros/s/'+api[2]+'/exec?k='+m[1]).then(function(r){return r.text()}).then(function(t){var v=JSON.parse(t);if(!Array.isArray(v)||!v.length||t===old)return;try{localStorage.setItem(n,t)}catch(e){}again(mix(l,v))}).catch(function(){});
 try{return mix(l,JSON.parse(old))}catch(e){return l}})().catch(function(){return null})}
-function mix(l,v){var by={};l.forEach(function(x){by[x[0]]=x});var has={};v=v.map(function(x){has[x[0]]=1;var o=by[x[0]];return [x[0],x[1],x[2],o&&o[3]||0,0]});
+function mix(l,v){var by={};l.forEach(function(x){by[x[0]]=x});var has={};v=v.map(function(x){has[x[0]]=1;var o=by[x[0]];return [x[0],x[1],x[2],o&&o[3]||0,0,typeof x[3]==='string'?x[3]:'']});
 return v.concat(l.filter(function(x){return !has[x[0]]}).map(function(x){return [x[0],x[1],x[2],x[3]||0,x[0]==='portal'?0:1]}))}

@@ -24,7 +24,7 @@ main{max-width:1240px;margin:0 auto;padding:44px 32px 60px}
 .r:not([data-g="0"]) .tl{height:58px;font-size:16px;align-items:center;gap:12px;padding:0 14px;border-radius:17px}.r:not([data-g="0"]) .tl svg{position:static;width:32px;height:32px;flex:none}}
 @media (max-height:500px) and (pointer:coarse){.r{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><script src="list.js?v=7"></script></head><body>
+</style><script src="list.js?v=8"></script></head><body>
 
 <main><div class="top"><h1>工具</h1><a id="adm" hidden>管理</a></div><div id="home"></div><p id="no" hidden>這個連結不完整，請用管理員給你的連結開啟。</p></main>
 <div id="wait" role="status" hidden></div>
@@ -36,15 +36,15 @@ function show(l){
   if(document.body.classList.contains('busy'))return;$('home').textContent='';l=l.filter(function(x){return !x[4]});
   var by={};l.forEach(function(t){by[t[0]]=t});
   if(by.portal){$('adm').href=url(by.portal);$('adm').hidden=false}
-  var known={};G.forEach(function(g){g[1].forEach(function(k){known[k]=1})});
-  G.forEach(function(g,n){
-    var a=g[1].filter(function(k){return by[k]});if(!a.length)return;
+  // 區塊和順序照管理試算表：分類是區塊，列的先後就是順序；沒有分類的用預設
+  var gs=[],at={};l.forEach(function(t){if(t[0]==='portal')return;var c=t[5]||(G.filter(function(g){return g[1].indexOf(t[0])>=0})[0]||['其他'])[0];if(!at['_'+c]){at['_'+c]=[c,[]];gs.push(at['_'+c])}at['_'+c][1].push(t)});
+  gs.forEach(function(g,n){
     var s=document.createElement('section'),h=document.createElement('h2'),r=document.createElement('div');
-    s.className='grp';s.style.setProperty('--n',a.length);h.textContent=g[0];r.className='r';r.dataset.g=n;
-    a.forEach(function(k){var p=P[k.replace('-t','')],e=document.createElement('a'),c=document.createElement('span');
-      e.className='tl';e.href=url(by[k]);e.rel='noreferrer';e.style.cssText='--l:'+p[0];
+    s.className='grp';s.style.setProperty('--n',g[1].length);h.textContent=g[0];r.className='r';r.dataset.g=n;
+    g[1].forEach(function(t){var p=P[t[0].replace('-t','')]||['#FFFEFC',''],e=document.createElement('a'),c=document.createElement('span');
+      e.className='tl';e.href=url(t);e.rel='noreferrer';e.style.cssText='--l:'+p[0];
       e.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true">'+p[1]+'</svg>';
-      c.textContent=by[k][1];e.appendChild(c);r.appendChild(e)});
+      c.textContent=t[1];e.appendChild(c);r.appendChild(e)});
     s.append(h,r);$('home').appendChild(s)});
 }
 openList(show).then(show);
