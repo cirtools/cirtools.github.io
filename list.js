@@ -9,5 +9,10 @@ if(!l)return null;var api=l.filter(function(x){return x[0]==='_api'})[0];l=l.fil
 var n='live.'+m[1].slice(0,6),old='';try{old=localStorage.getItem(n)||''}catch(e){}
 if(again)fetch('https://script.google.com/macros/s/'+api[2]+'/exec?k='+m[1]).then(function(r){return r.text()}).then(function(t){var v=JSON.parse(t);if(!Array.isArray(v)||!v.length||t===old)return;try{localStorage.setItem(n,t)}catch(e){}again(mix(l,v))}).catch(function(){});
 try{return mix(l,JSON.parse(old))}catch(e){return l}})().catch(function(){return null})}
+// 拖曳後存回管理試算表，回來的新清單存在這台
+async function saveList(order){var m=/^#([\w-]{22})$/.exec(location.hash),d=function(s){s=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,function(c){return c.charCodeAt(0)})},key=await crypto.subtle.importKey('raw',d(m[1]),'AES-GCM',false,['decrypt']),l=null;
+for(var i=0;i<LIST.length&&!l;i++)try{var b=d(LIST[i]);l=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))))}catch(e){}
+var api=l.filter(function(x){return x[0]==='_api'})[0],r=await fetch('https://script.google.com/macros/s/'+api[2]+'/exec',{method:'POST',body:JSON.stringify({k:m[1],order:order})}),v=JSON.parse(await r.text());if(!v.list)throw new Error(v.error||'沒有存到');
+try{localStorage.setItem('live.'+m[1].slice(0,6),JSON.stringify(v.list))}catch(e){}return mix(l.filter(function(x){return x[0]!=='_api'}),v.list)}
 function mix(l,v){var by={};l.forEach(function(x){by[x[0]]=x});var has={};v=v.map(function(x){has[x[0]]=1;var o=by[x[0]];return [x[0],x[1],x[2],o&&o[3]||0,0,typeof x[3]==='string'?x[3]:'']});
 return v.concat(l.filter(function(x){return !has[x[0]]}).map(function(x){return [x[0],x[1],x[2],x[3]||0,x[0]==='portal'?0:1]}))}
