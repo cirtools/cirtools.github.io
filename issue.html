@@ -13,15 +13,17 @@ h2{font-size:18px;margin:0 0 6px}section{background:#FEFDFB;border-radius:16px;p
 ol{margin:0;padding-left:1.4em}li{margin:4px 0}b{font-weight:600}
 a.go[hidden]{display:none}a.go{display:block;text-align:center;background:#465B70;color:#fff;text-decoration:none;border-radius:14px;padding:13px;margin-top:22px}
 p{color:#6B6661;font-size:15px;margin:14px 4px 0}
-</style><style>a.back{color:#465B70;text-decoration:none;font-size:16px}.top{margin-top:8px}[hidden]{display:none!important}</style>
+</style><style>a.back{color:#465B70;text-decoration:none;font-size:16px}.top{margin-top:8px}[hidden]{display:none!important}#ways{display:grid;gap:14px}#ways section{margin:0}#ways .me h2:after{content:"你現在用的";font-size:13px;font-weight:600;color:#465B70;background:#E3E8ED;border-radius:9px;padding:2px 9px;margin-left:8px;vertical-align:2px}#ways svg{width:20px;height:20px;fill:none;stroke:#465B70;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin:0 1px}@media (min-width:900px){main{max-width:1000px}#ways{grid-template-columns:repeat(3,minmax(0,1fr))}#how>p{text-align:center}#how .go{max-width:416px;margin-left:auto;margin-right:auto}}</style>
 <script src="list.js"></script></head><body><main>
 <a class="back" id="back" href="./">‹ 選其他工具</a>
 <div class="top"><img src="issue-180.png" alt=""><h1>工具</h1></div>
 <div id="how" hidden>
-<section id="ios"><h2>iPhone、iPad（用 Safari 開）</h2><ol><li>按「分享」。</li><li>選「加入主畫面」。</li><li>按「加入」。</li></ol></section>
-<section id="android"><h2>Android（用 Chrome 開）</h2><ol><li>按右上角「⋮」。</li><li>選「加到主畫面」。</li><li>按「新增」。</li></ol></section>
-<section id="pc"><h2>電腦</h2><ol><li>用 Chrome 或 Edge 開這一頁。</li><li>把網址列左邊的圖示拖到桌面或書籤列。</li></ol></section>
-<p>加好後點圖示，就會直接進到工具。如果是在 LINE 裡打開這頁，請先改用 Safari 或 Chrome 開。</p>
+<div id="ways">
+<section id="ios"><h2>iPhone、iPad</h2><ol><li>用 Safari 開這一頁。</li><li>按「分享」<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 6.500 12 3l4 3.500M7 10H5.500v11h13V10H17"/></svg>。沒看到的話，先按「⋯」。</li><li>往下滑，選「加入主畫面」。</li><li>按「加入」。</li></ol></section>
+<section id="android"><h2>Android</h2><ol><li>用 Chrome 開這一頁。</li><li>按右上角「⋮」。</li><li>選「加到主畫面」。</li><li>按「新增」。</li></ol></section>
+<section id="pc"><h2>電腦</h2><ol><li>用 Chrome 或 Edge 開這一頁。</li><li>把視窗縮小，看得到桌面。</li><li>按住網址列最左邊的圖示，拖到桌面，也可以拖到書籤列。</li></ol></section>
+</div>
+<p>加好後點圖示，就會直接進到工具。要加到手機，就把這一頁的連結傳到手機再開；在 LINE 裡打開的，請先改用 Safari 或 Chrome 開。</p>
 <a class="go" id="go" href="#" rel="noreferrer">直接打開工具</a></div>
 <p id="no" hidden>這個連結不完整，請用管理員給你的連結開啟。</p>
 </main><script>
@@ -34,6 +36,6 @@ openList().then(function(l){var t=l&&l.filter(function(x){return x[0]==='issue'}
  if(opened)return location.replace(u);
  history.replaceState(null,'',location.pathname+'?open'+location.hash); // 加到桌面的網址帶 open，之後點圖示直接進工具
  var a=navigator.userAgent,k=/android/i.test(a)?'android':/iphone|ipad|ipod/i.test(a)||(/mac/i.test(a)&&navigator.maxTouchPoints>1)?'ios':'pc';
- ['ios','android','pc'].forEach(function(x){document.getElementById(x).hidden=x!==k});
+ var w=document.getElementById(k);w.className='me';w.parentNode.prepend(w);
  document.getElementById('back').href='./'+location.hash;document.getElementById('go').href=u;document.getElementById('how').hidden=false});
 </script></body></html>
